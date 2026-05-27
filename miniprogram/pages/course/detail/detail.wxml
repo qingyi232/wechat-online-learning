@@ -1,0 +1,68 @@
+<view class="page-detail" wx:if="{{course}}">
+  <image src="{{course.backgroundPicture}}" class="cover-img" mode="aspectFill" />
+
+  <view class="detail-body">
+    <view class="card">
+      <text class="course-title">{{course.name}}</text>
+      <view class="course-stats flex-between" style="margin-top: 16rpx;">
+        <view>
+          <text class="tag {{course.hasFree === 0 ? 'tag-free' : 'tag-paid'}}">{{course.hasFree === 0 ? '免费' : '¥' + course.price}}</text>
+          <text class="tag tag-live" wx:if="{{course.courseType === 1}}">直播课</text>
+        </view>
+        <text class="text-muted">{{course.studentCount}}人已报名 · {{course.viewCount}}次浏览</text>
+      </view>
+    </view>
+
+    <!-- 讲师信息 -->
+    <view class="card" wx:if="{{teacher}}">
+      <view class="section-title">讲师介绍</view>
+      <view class="teacher-info flex-row">
+        <image src="{{teacher.avatar}}" class="avatar-md" />
+        <view class="teacher-text">
+          <text class="teacher-name">{{teacher.name}}</text>
+          <text class="text-muted">{{teacher.education}} · {{teacher.college}}</text>
+        </view>
+      </view>
+      <text class="teacher-intro text-muted">{{teacher.introduction}}</text>
+    </view>
+
+    <!-- 课程简介 -->
+    <view class="card">
+      <view class="section-title">课程简介</view>
+      <text class="desc-text">{{course.description}}</text>
+    </view>
+
+    <!-- 学员评价 -->
+    <view class="card" wx:if="{{evaluations.length > 0}}">
+      <view class="section-title">学员评价</view>
+      <view class="eval-item" wx:for="{{evaluations}}" wx:key="id">
+        <view class="eval-header flex-row">
+          <image src="{{item.userAvatar}}" class="avatar-sm" />
+          <view>
+            <text class="eval-name">{{item.userNickname}}</text>
+            <text class="eval-star text-orange">{{item.star}}分</text>
+          </view>
+        </view>
+        <text class="eval-content">{{item.content}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <button class="share-btn" open-type="share">分享</button>
+    <view class="action-btn" wx:if="{{!hasPurchased && course.hasFree === 1}}" bindtap="handleEnroll">
+      <text>¥{{course.price}} 立即购买</text>
+    </view>
+    <view class="action-btn free" wx:elif="{{!hasPurchased && course.hasFree === 0}}" bindtap="handleEnroll">
+      <text>免费报名</text>
+    </view>
+    <view class="action-btn enrolled" wx:else bindtap="handlePlay">
+      <text>去上课</text>
+    </view>
+  </view>
+</view>
+
+<view class="loading-page" wx:if="{{loading}}">
+  <text class="text-muted">加载中...</text>
+</view>

@@ -1,0 +1,61 @@
+<view class="page-index">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input" bindtap="goToCategory">
+      <text class="search-icon">🔍</text>
+      <text class="search-placeholder">搜索课程</text>
+    </view>
+  </view>
+
+  <!-- Banner轮播 -->
+  <swiper class="banner" indicator-dots autoplay circular interval="4000" duration="500">
+    <swiper-item wx:for="{{banners}}" wx:key="id">
+      <image src="{{item.image}}" mode="aspectFill" class="banner-img" />
+      <view class="banner-text">{{item.title}}</view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 课程分类 -->
+  <view class="category-section card">
+    <view class="category-grid">
+      <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="goToCategory" data-id="{{item.id}}">
+        <image src="{{item.icon}}" class="category-icon" mode="aspectFit" />
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 推荐课程 -->
+  <view class="section-header flex-between">
+    <text class="section-title">推荐课程</text>
+    <text class="text-muted" bindtap="goToCategory">查看更多 ></text>
+  </view>
+
+  <view class="course-list">
+    <view class="course-card card" wx:for="{{courses}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+      <image src="{{item.backgroundPicture}}" class="course-cover" mode="aspectFill" />
+      <view class="course-info">
+        <text class="course-name text-ellipsis">{{item.name}}</text>
+        <view class="course-meta flex-between">
+          <view class="flex-row">
+            <text class="tag {{item.hasFree === 0 ? 'tag-free' : 'tag-paid'}}">{{item.hasFree === 0 ? '免费' : '¥' + item.price}}</text>
+            <text class="tag tag-live" wx:if="{{item.courseType === 1}}">直播</text>
+          </view>
+          <text class="text-muted">{{item.studentCount}}人在学</text>
+        </view>
+        <view class="course-teacher flex-row">
+          <image src="{{item.teacherAvatar}}" class="avatar-sm" wx:if="{{item.teacherAvatar}}" />
+          <text class="text-muted">{{item.teacherName}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="loading-tip" wx:if="{{!hasMore && courses.length > 0}}">
+    <text class="text-muted">— 已经到底啦 —</text>
+  </view>
+
+  <view class="loading-tip" wx:if="{{loading}}">
+    <text class="text-muted">加载中...</text>
+  </view>
+</view>

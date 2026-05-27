@@ -1,0 +1,198 @@
+.page-schedule {
+  background: #F5F7FA;
+  min-height: 100vh;
+}
+
+.week-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 30rpx;
+  background: #2DB57B;
+  color: #fff;
+}
+
+.week-arrow {
+  padding: 10rpx 20rpx;
+  font-size: 28rpx;
+}
+
+.week-info {
+  text-align: center;
+}
+
+.week-semester {
+  font-size: 22rpx;
+  display: block;
+  opacity: 0.8;
+}
+
+.week-num {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.schedule-header {
+  display: flex;
+  background: #fff;
+  border-bottom: 1rpx solid #eee;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-cell {
+  text-align: center;
+  padding: 14rpx 0;
+  font-size: 24rpx;
+  color: #666;
+  font-weight: 500;
+}
+
+.header-cell.today {
+  color: #2DB57B;
+  font-weight: 700;
+  position: relative;
+}
+
+.header-cell.today::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 30%;
+  right: 30%;
+  height: 4rpx;
+  background: #2DB57B;
+  border-radius: 2rpx;
+}
+
+.time-col {
+  width: 100rpx;
+  flex-shrink: 0;
+}
+
+.day-col {
+  flex: 1;
+}
+
+.schedule-grid {
+  max-height: 60vh;
+}
+
+.schedule-row {
+  display: flex;
+  min-height: 120rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.time-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #FAFBFC;
+  border-right: 1rpx solid #f0f0f0;
+}
+
+.slot-label {
+  font-size: 22rpx;
+  color: #666;
+  font-weight: 500;
+}
+
+.slot-time {
+  font-size: 18rpx;
+  color: #aaa;
+  margin-top: 4rpx;
+}
+
+.grid-cell {
+  border-right: 1rpx solid #f0f0f0;
+  padding: 4rpx;
+  position: relative;
+  min-height: 120rpx;
+}
+
+.today-col {
+  background: rgba(45, 181, 123, 0.03);
+}
+
+.course-block {
+  border-radius: 8rpx;
+  padding: 8rpx;
+  color: #fff;
+  font-size: 20rpx;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.block-name {
+  font-size: 20rpx;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.block-location {
+  font-size: 18rpx;
+  opacity: 0.85;
+  margin-top: 4rpx;
+}
+
+.today-section {
+  padding: 24rpx;
+}
+
+.today-card {
+  display: flex;
+  padding: 24rpx;
+}
+
+.today-time {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 24rpx;
+  min-width: 90rpx;
+}
+
+.time-start {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2DB57B;
+}
+
+.time-line {
+  width: 2rpx;
+  height: 30rpx;
+  background: #ddd;
+  margin: 6rpx 0;
+}
+
+.time-end {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.today-info {
+  flex: 1;
+}
+
+.today-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #1a1a1a;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.today-location, .today-teacher {
+  display: block;
+  margin-top: 4rpx;
+}

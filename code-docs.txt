@@ -1,0 +1,136 @@
+Online Learning Platform - Code Documentation / 代码说明文档
+================================================================
+
+
+Project Structure / 项目结构
+------------------------------
+
+backend/      -> Spring Boot 后端 (Java)
+miniprogram/  -> 微信小程序前端
+admin/        -> React 后台管理系统
+
+
+Backend / 后端 (backend/)
+---------------------------
+
+Tech: Spring Boot 2.7 + JPA + MySQL 8.0 + JWT
+
+entity/ (实体类, 对应数据库表)
+  User.java           用户表 (openid/nickname/avatar/role)
+  Teacher.java        讲师表 (name/education/college)
+  Course.java         课程表 (name/type/price/url)
+  Category.java       分类表 (name/icon)
+  UserOrder.java      订单表 (userId/courseId/payStatus)
+  CourseEvaluation.java 评价表 (star/content)
+  ThemePost.java      主题帖 (title/content/viewCount)
+  ReplyPost.java      回复帖 (content/themeId)
+  Schedule.java       课表 (dayOfWeek/startTime/location) [NEW]
+
+repository/ (JPA数据访问接口)
+
+controller/ (API控制器)
+  UserController      用户登录/注册/信息
+  CourseController     课程列表/详情/报名/评价
+  ScheduleController   课表CRUD/周课表/今日课程 [NEW]
+  ForumController      帖子/回复/删除
+  OrderController      订单查询
+  AdminController      后台管理(仪表盘/用户/课程/分类CRUD)
+
+config/
+  CorsConfig           跨域配置
+  DataInitializer      示例数据初始化(启动时自动插入)
+
+common/ Result.java    统一响应 { code, message, data }
+util/   JwtUtil.java   JWT Token工具
+
+
+API List / 接口列表
+---------------------
+
+User:
+  POST /api/user/wxLogin          微信登录
+  POST /api/user/login            账号密码登录
+  GET  /api/user/info             获取用户信息
+
+Course:
+  GET  /api/course/list           课程列表(分页/分类/搜索)
+  GET  /api/course/{id}           课程详情
+  GET  /api/course/category       课程分类
+  GET  /api/course/my             我的已购课程
+  POST /api/course/enroll/{id}    报名课程
+
+Schedule [NEW]:
+  GET  /api/schedule/my           我的课表
+  GET  /api/schedule/week         指定周课表
+  GET  /api/schedule/today        今日课程
+  POST /api/schedule/create       创建课表
+  PUT  /api/schedule/update/{id}  更新课表
+  DELETE /api/schedule/delete/{id} 删除课表
+
+Forum:
+  GET  /api/forum/posts           帖子列表
+  GET  /api/forum/post/{id}       帖子详情
+  POST /api/forum/post            发布帖子
+  POST /api/forum/reply           发布回复
+  DELETE /api/forum/post/{id}     删除帖子
+
+Admin:
+  GET  /api/admin/dashboard       数据概览
+  CRUD /api/admin/users           用户管理
+  CRUD /api/admin/courses         课程管理
+  CRUD /api/admin/categories      分类管理
+  GET  /api/admin/schedules       课表列表
+  GET  /api/admin/orders          订单列表
+
+
+Mini Program / 小程序 (miniprogram/)
+--------------------------------------
+
+5 Tab Pages:
+  pages/index/        首页 (Banner/分类/推荐课程)
+  pages/course/list/  课程中心 (搜索/分类/列表)
+  pages/schedule/     课表 (周视图/今日课程) [NEW]
+  pages/forum/index/  论坛 (分类/帖子/发帖)
+  pages/profile/      个人中心 (课程/订单/帖子)
+
+2 Sub Pages:
+  pages/course/detail/ 课程详情 (讲师/评价/报名)
+  pages/forum/detail/  帖子详情 (回复)
+
+
+Admin Panel / 后台管理 (admin/)
+---------------------------------
+
+Tech: React 18 + Ant Design 5 + Axios
+
+  Login.js          登录页
+  Dashboard.js      数据概览 (统计卡片+表格+列表)
+  CourseManage.js    课程管理 (CRUD/上下架)
+  UserManage.js      用户管理 (角色/删除) [Admin Only]
+  CategoryManage.js  类目管理 [Admin Only]
+  ForumManage.js     论坛管理
+  ScheduleManage.js  课表管理 [NEW]
+
+
+Roles / 权限
+--------------
+
+Admin  (role=2): 后台全部功能
+Teacher(role=1): 课程管理+论坛管理+课表管理
+Student(role=0): 仅小程序端
+
+
+Database Tables / 数据库表 (9张)
+----------------------------------
+
+user, teacher, course, category,
+user_order, course_evaluation,
+theme_post, reply_post, schedule[NEW]
+
+
+Design / 设计风格
+-------------------
+
+主色: #2DB57B (清新绿)
+风格: 清新/专业/高级感
+图片: Unsplash在线图片

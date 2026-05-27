@@ -1,0 +1,36 @@
+<view class="page-forum-detail" wx:if="{{post}}">
+  <view class="card">
+    <view class="post-header flex-row">
+      <image src="{{post.userAvatar}}" class="avatar-md" wx:if="{{post.userAvatar}}" />
+      <view>
+        <text class="post-author">{{post.userNickname}}</text>
+        <text class="text-muted" style="display:block; font-size: 22rpx;">{{post.createTime}}</text>
+      </view>
+    </view>
+    <text class="post-title">{{post.title}}</text>
+    <text class="post-body">{{post.content}}</text>
+    <view class="post-stats text-muted">👁 {{post.viewCount}} 浏览</view>
+  </view>
+
+  <view class="card reply-section">
+    <view class="section-title">评论回复 ({{replies.length}})</view>
+    <view class="reply-item" wx:for="{{replies}}" wx:key="id">
+      <view class="flex-row">
+        <image src="{{item.userAvatar}}" class="avatar-sm" wx:if="{{item.userAvatar}}" />
+        <view style="flex:1;">
+          <text class="reply-author">{{item.userNickname}}</text>
+          <text class="reply-content">{{item.content}}</text>
+          <text class="text-muted" style="font-size: 22rpx;">{{item.createTime}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty-state" wx:if="{{replies.length === 0}}" style="padding: 40rpx 0;">
+      <text class="text-muted">暂无回复，来说两句吧~</text>
+    </view>
+  </view>
+
+  <view class="reply-bar">
+    <input class="reply-input" placeholder="写下你的评论..." value="{{replyContent}}" bindinput="onReplyInput" />
+    <view class="send-btn" bindtap="sendReply">发送</view>
+  </view>
+</view>

@@ -1,0 +1,65 @@
+<view class="page-schedule">
+  <!-- 周次导航 -->
+  <view class="week-nav">
+    <view class="week-arrow" bindtap="prevWeek">◀</view>
+    <view class="week-info">
+      <text class="week-semester">{{semester}}学期</text>
+      <text class="week-num">第 {{weekNum}} 周</text>
+    </view>
+    <view class="week-arrow" bindtap="nextWeek">▶</view>
+  </view>
+
+  <!-- 星期头部 -->
+  <view class="schedule-header">
+    <view class="time-col header-cell">时间</view>
+    <view class="day-col header-cell {{selectedDay === index + 1 ? 'today' : ''}}" wx:for="{{weekDays}}" wx:key="index"
+          bindtap="selectDay" data-day="{{index + 1}}">
+      {{item}}
+    </view>
+  </view>
+
+  <!-- 课表网格 -->
+  <scroll-view scroll-y class="schedule-grid" wx:if="{{!isEmpty}}">
+    <view class="schedule-row" wx:for="{{timeSlots}}" wx:key="label" wx:for-item="slot" wx:for-index="slotIdx">
+      <view class="time-col time-cell">
+        <text class="slot-label">{{slot.label}}</text>
+        <text class="slot-time">{{slot.time}}</text>
+      </view>
+      <view class="day-col grid-cell {{dayOfWeek === dayIdx + 1 ? 'today-col' : ''}}"
+            wx:for="{{7}}" wx:key="*this" wx:for-index="dayIdx">
+        <block wx:for="{{schedules}}" wx:for-item="sch" wx:key="id">
+          <view class="course-block" wx:if="{{sch.dayOfWeek === dayIdx + 1 && sch.slotIndex === slotIdx}}"
+                style="opacity: {{selectedDay === 0 || selectedDay === dayIdx + 1 ? 1 : 0.3}}"
+                style="background: {{sch.color}}" bindtap="goToCourse" data-id="{{sch.courseId}}">
+            <text class="block-name">{{sch.courseName}}</text>
+            <text class="block-location">{{sch.location}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{isEmpty && !loading}}">
+    <image src="https://img.icons8.com/clouds/200/calendar.png" />
+    <text>暂无课程安排</text>
+    <text class="text-muted" style="margin-top: 10rpx;">去浏览课程，报名后即可查看课表</text>
+  </view>
+
+  <!-- 选中日课程 -->
+  <view class="today-section" wx:if="{{daySchedules.length > 0}}">
+    <view class="section-title">📅 {{selectedDayName}}课程</view>
+    <view class="today-card card" wx:for="{{daySchedules}}" wx:key="id" bindtap="goToCourse" data-id="{{item.courseId}}">
+      <view class="today-time">
+        <text class="time-start">{{item.startTime}}</text>
+        <view class="time-line"></view>
+        <text class="time-end">{{item.endTime}}</text>
+      </view>
+      <view class="today-info">
+        <text class="today-name">{{item.courseName}}</text>
+        <text class="today-location text-muted">📍 {{item.location}}</text>
+        <text class="today-teacher text-muted">👨‍🏫 {{item.teacherName}}</text>
+      </view>
+    </view>
+  </view>
+</view>

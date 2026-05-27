@@ -1,0 +1,244 @@
+================================================================================
+     删除购买/订单功能 - 操作教程
+    
+★ 第1步：删除 OrderController.java 文件
+
+  路径：backend\src\main\java\com\learn\platform\controller\OrderController.java
+  操作：直接删除这个文件
+
+----
+
+★ 第2步：修改 CourseController.java（删除购买/报名功能）
+
+  路径：backend\src\main\java\com\learn\platform\controller\CourseController.java
+
+  2a) 删除顶部的 import：
+      找到这行，删掉：
+      import com.learn.platform.repository.UserOrderRepository;
+
+  2b) 删除 orderRepository 注入：
+      找到这行，删掉：
+      @Autowired private UserOrderRepository orderRepository;
+
+  2c) 修改 myCourses 方法：
+      找到 @GetMapping("/my") 下面的方法，把里面用到 orderRepository 的部分改掉。
+      
+      找到这段代码：
+      List<Integer> courseIds = orderRepository.findPaidCourseIdsByUserId(userId);
+      
+      改成：
+      List<Integer> courseIds = new ArrayList<>();
+
+      （需要在文件顶部加一个 import：import java.util.ArrayList;）
+      （如果已经有这个 import 就不用加了）
+
+  2d) 删除整个 enroll 方法：
+      找到 @PostMapping("/enroll/{id}") 开头的方法，删掉整个方法。
+      
+      从这一行开始删：
+      @PostMapping("/enroll/{id}")
+      
+      一直删到对应的闭合大括号 } 为止（大约30行）。
+      
+      具体就是删除以下整段代码：
+
+      @PostMapping("/enroll/{id}")
+      public Result<?> enroll(@PathVariable Integer id, @RequestHeader("Authorization") String token) {
+          try {
+              Integer userId = jwtUtil.getUserId(token.replace("Bearer ", ""));
+              String openid = jwtUtil.getOpenid(token.replace("Bearer ", ""));
+              ... （中间的代码全部删掉）
+          } catch (Exception e) {
+              return Result.error(401, "请先登录");
+          }
+      }
+
+  2e) 同时删除 CourseController.java 中这些 import（如果有的话）：
+      import com.learn.platform.entity.UserOrder;
+      import java.util.Optional;
+
+----
+
+★ 第3步：修改 AdminController.java（删除订单管理接口）
+
+  路径：backend\src\main\java\com\learn\platform\controller\AdminController.java
+
+  3a) 删除 orderRepository 注入：
+      找到这行，删掉：
+      @Autowired private UserOrderRepository orderRepository;
+
+  3b) 修改 stats 方法中的订单统计：
+      找到这行：
+      stats.put("orderCount", orderRepository.count());
+      
+      改成：
+      stats.put("orderCount", 0);
+
+  3c) 删除整个 listOrders 方法：
+      找到 @GetMapping("/orders") 开头的方法，删掉整个方法。
+      
+      从这一行开始删：
+      @GetMapping("/orders")
+      
+      一直删到对应的闭合大括号 } 为止。
+
+  3d) 删除 AdminController.java 中这些 import（如果有的话）：
+      import com.learn.platform.entity.UserOrder;
+
+----
+
+★ 第4步：删除 UserOrder 实体和 Repository（可选，但推荐）
+
+  以下两个文件可以直接删除：
+  - backend\src\main\java\com\learn\platform\entity\UserOrder.java
+  - backend\src\main\java\com\learn\platform\repository\UserOrderRepository.java
+
+  注意：删除之前确保第2步和第3步中所有引用 UserOrder 和 UserOrderRepository 
+  的代码都已经删干净了，否则编译会报错。
+
+----
+
+★ 第5步：修改 DataInitializer.java（删除订单示例数据）
+
+  路径：backend\src\main\java\com\learn\platform\config\DataInitializer.java
+  
+  搜索 "order" 或 "Order"，把所有创建订单示例数据的代码删掉或注释掉。
+
+
+================================================================================
+二、管理后台代码修改（admin 目录，用记事本或 VS Code 编辑）
+================================================================================
+
+★ 第6步：修改 Dashboard.js（删除订单相关展示）
+
+  路径：admin\src\pages\Dashboard.js
+
+  6a) 删除订单相关的 state：
+      找到这行，删掉：
+      const [recentOrders, setRecentOrders] = useState([]);
+
+  6b) 删除订单数据加载：
+      找到这段，删掉：
+      api.get('/api/admin/orders').then(data => {
+        setRecentOrders((data || []).slice(0, 5));
+
+  6c) 删除订单统计卡片：
+      找到包含 "订单总数" 的那行，删掉整个对象：
+      { title: '订单总数', value: stats.orderCount, icon: <ShoppingCartOutlined />, color: '#EC4899', bg: '#FDF2F8' },
+
+  6d) 删除订单列表定义：
+      找到 const orderColumns = [ 开头的部分，删掉整个定义。
+
+  6e) 删除订单列表展示：
+      找到 "最近订单" 的 Card 组件，整个删掉：
+      <Card title="最近订单" ...>
+        <Table columns={orderColumns} dataSource={recentOrders} .../>
+      </Card>
+
+  6f) 如果顶部 import 有 ShoppingCartOutlined，且删完后没有其他地方用到，也可以删掉。
+
+
+================================================================================
+三、小程序代码修改（miniprogram 目录）
+================================================================================
+
+★ 第7步：修改课程详情页（删除购买按钮）
+
+  路径：miniprogram\pages\course\detail\detail.wxml
+
+  找到底部操作栏中的购买按钮：
+  <view class="action-btn" wx:if="{{!hasPurchased && course.hasFree === 1}}" bindtap="handleEnroll">
+    <text>¥{{course.price}} 立即购买</text>
+  </view>
+
+  改成直接显示「立即学习」：
+  <view class="action-btn free" bindtap="handleEnroll">
+    <text>立即学习</text>
+  </view>
+
+  同时删掉或简化对应的 wx:if/wx:elif 判断，让按钮始终显示为「立即学习」或「去上课」。
+
+----
+
+★ 第8步：修改个人中心页面（删除订单列表）
+
+  路径：miniprogram\pages\profile\profile.wxml
+
+  找到「我的订单列表」部分，整段删掉：
+  <!-- 我的订单列表 -->
+  <view class="card" wx:if="{{isLoggedIn && showOrders && myOrders.length > 0}}">
+    <view class="section-title">我的订单 ({{myOrders.length}})</view>
+    ... （中间的代码全删）
+  </view>
+
+----
+
+★ 第9步：修改 profile.js（删除订单相关逻辑）
+
+  路径：miniprogram\pages\profile\profile.js
+
+  9a) 删除 data 中的 myOrders 和 showOrders：
+      找到 myOrders: [],  删掉
+      找到 showOrders: false,  删掉
+
+  9b) 删除菜单中的订单项：
+      找到 menuItems 数组中的这行，删掉：
+      { icon: '📋', title: '我的订单', key: 'orders', badge: '' },
+
+  9c) 删除 loadMyOrders 方法：
+      找到 async loadMyOrders() { 开头的方法，整个删掉。
+
+  9d) 删除 checkLogin 中调用 loadMyOrders 的那行：
+      找到 this.loadMyOrders()  删掉
+
+  9e) 删除菜单点击中处理 orders 的逻辑（如果有的话）。
+
+
+================================================================================
+四、数据库清理（可选）
+================================================================================
+
+如果想彻底删除订单表，在 MySQL 中执行：
+
+  mysql -u root -proot
+  USE learning_platform;
+  DROP TABLE IF EXISTS user_order;
+  exit
+
+注意：如果后端用了 JPA 的 ddl-auto: update，不删 UserOrder.java 实体的话
+表会被自动重新创建。所以建议先删实体文件（第4步），再删表。
+
+
+================================================================================
+五、验证
+================================================================================
+
+1. 重新启动后端（IDEA 中点绿色三角形）
+   - 如果编译报错，检查是否有遗漏的 import 或引用没删干净
+   - 报错会提示具体文件和行号，按提示修改即可
+
+2. 重新启动管理后台（npm start）
+   - 确认 Dashboard 不再显示订单统计和订单列表
+
+3. 重新编译小程序
+   - 确认课程详情页不再显示价格和购买按钮
+   - 确认个人中心不再显示「我的订单」
+
+
+================================================================================
+六、常见问题
+================================================================================
+
+问题1：IDEA 编译报错 "cannot find symbol"
+  原因：有些文件还在引用已删除的类
+  解决：看报错提示的文件和行号，把对应的 import 和代码删掉
+
+问题2：管理后台页面白屏
+  原因：JS 代码引用了已删除的变量
+  解决：打开浏览器 F12 看控制台报错，找到对应文件修改
+
+问题3：小程序页面报错
+  原因：wxml 引用了 js 中已删除的变量
+  解决：检查 wxml 中是否还有 {{myOrders}} 等已删除的变量
+
+================================================================================

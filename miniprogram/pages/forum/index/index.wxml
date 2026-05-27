@@ -1,0 +1,34 @@
+<view class="page-forum">
+  <scroll-view scroll-x class="type-scroll">
+    <view class="type-tab {{currentType === item.id ? 'active' : ''}}"
+          wx:for="{{types}}" wx:key="id"
+          bindtap="selectType" data-id="{{item.id}}">
+      {{item.name}}
+    </view>
+  </scroll-view>
+
+  <view class="post-list">
+    <view class="post-card card" wx:for="{{posts}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+      <view class="post-header flex-row">
+        <image src="{{item.userAvatar}}" class="avatar-sm" wx:if="{{item.userAvatar}}" />
+        <view>
+          <text class="post-author">{{item.userNickname || '匿名用户'}}</text>
+          <text class="text-muted" style="font-size: 22rpx;"> · {{item.createTime}}</text>
+        </view>
+      </view>
+      <text class="post-title">{{item.title}}</text>
+      <text class="post-content text-muted">{{item.content}}</text>
+      <view class="post-footer flex-between">
+        <text class="text-muted">👁 {{item.viewCount || 0}} 浏览</text>
+        <text class="tag" style="background: #F0F5FF; color: #3B82F6;">
+          {{item.type === 1 ? '技术交流' : item.type === 2 ? '考研分享' : '学习心得'}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <view class="loading-tip" wx:if="{{loading}}"><text class="text-muted">加载中...</text></view>
+  <view class="loading-tip" wx:if="{{!hasMore && posts.length > 0}}"><text class="text-muted">— 没有更多了 —</text></view>
+
+  <view class="fab-btn" bindtap="goToCreate">＋</view>
+</view>

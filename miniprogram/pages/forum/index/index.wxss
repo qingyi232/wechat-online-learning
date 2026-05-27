@@ -1,0 +1,78 @@
+.type-scroll {
+  white-space: nowrap;
+  padding: 16rpx 24rpx;
+  background: #fff;
+}
+
+.type-tab {
+  display: inline-block;
+  padding: 10rpx 28rpx;
+  margin-right: 16rpx;
+  border-radius: 28rpx;
+  font-size: 26rpx;
+  color: #666;
+  background: #F5F7FA;
+}
+
+.type-tab.active {
+  background: #E8F8F0;
+  color: #2DB57B;
+  font-weight: 600;
+}
+
+.post-list {
+  padding: 16rpx 24rpx;
+}
+
+.post-card {
+  padding: 24rpx;
+}
+
+.post-author {
+  font-size: 26rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.post-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-top: 16rpx;
+  display: block;
+}
+
+.post-content {
+  margin-top: 10rpx;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.6;
+}
+
+.post-footer {
+  margin-top: 16rpx;
+  padding-top: 12rpx;
+  border-top: 1rpx solid #f5f5f5;
+}
+
+.fab-btn {
+  position: fixed;
+  right: 40rpx;
+  bottom: 200rpx;
+  width: 100rpx;
+  height: 100rpx;
+  background: linear-gradient(135deg, #2DB57B, #27A06D);
+  color: #fff;
+  font-size: 48rpx;
+  text-align: center;
+  line-height: 100rpx;
+  border-radius: 50%;
+  box-shadow: 0 8rpx 24rpx rgba(45, 181, 123, 0.4);
+}
+
+.loading-tip {
+  text-align: center;
+  padding: 30rpx;
+}

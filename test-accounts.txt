@@ -1,0 +1,33 @@
+Online Learning Platform - Test Accounts / 测试账号
+=====================================================
+
+Backend API:  http://localhost:8080
+Admin Panel:  http://localhost:3000
+Mini Program: 微信开发者工具 -> miniprogram/
+
+
+Admin (后台管理登录):
+  Username: admin
+  Password: admin123
+  权限: 全部功能
+
+Teacher (后台管理登录):
+  teacher1 / 123456 (张明远, Java方向)
+  teacher2 / 123456 (李思涵, 前端方向)
+  teacher3 / 123456 (王建国, AI方向)
+  权限: 课程管理+论坛管理+课表管理
+
+Student (小程序端登录):
+  student1 / 123456 (陈小明)
+    Courses: Spring Boot/Python AI/小程序全栈/考研数据结构/Java面试
+  student2 / 123456 (刘晓丽)
+    Courses: Spring Boot/React前端/英语四六级
+  student3 / 123456 (赵伟强)
+    Courses: Python AI/考研数据结构/数据分析师
+
+
+Startup Order:
+  1. MySQL (auto-started after install)
+  2. IDEA -> Run backend -> http://localhost:8080
+  3. cd admin -> npm install -> npm start -> http://localhost:3000
+  4. WeChat DevTools -> import miniprogram/

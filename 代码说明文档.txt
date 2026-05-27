@@ -1,0 +1,343 @@
+================================================================================
+     基于微信小程序的在线学习平台 - 代码说明文档
+================================================================================
+
+目录：
+  一、项目总体架构
+  二、技术栈详解
+  三、后端代码结构（Spring Boot）
+  四、数据库设计
+  五、API 接口说明
+  六、微信小程序代码结构
+  七、后台管理系统代码结构（React）
+  八、核心业务流程
+  九、示例账号与测试数据
+
+================================================================================
+一、项目总体架构
+================================================================================
+
+本项目采用前后端分离的三端架构：
+
+  用户端（微信小程序）  ←→  后端 API（Spring Boot）  ←→  MySQL + Redis
+  管理端（React 后台） ←→  后端 API（Spring Boot）  ←→  MySQL + Redis
+
+通信方式：
+  - 小程序 ←→ 后端：HTTP RESTful API（wx.request）
+  - 后台管理 ←→ 后端：HTTP RESTful API（Axios）
+  - 认证方式：JWT Token（登录后返回 token，后续请求带 Authorization 头）
+
+项目根目录结构：
+  /
+  ├── backend/               # Spring Boot 后端
+  │   ├── src/main/java/     # Java 源码
+  │   ├── src/main/resources/ # 配置文件
+  │   └── pom.xml            # Maven 配置
+  ├── miniprogram/           # 微信小程序客户端
+  │   ├── pages/             # 页面目录
+  │   ├── components/        # 公共组件
+  │   ├── utils/             # 工具模块
+  │   ├── images/            # 图片资源
+  │   └── app.js/json/wxss   # 全局配置
+  ├── admin/                 # React 后台管理系统
+  │   ├── src/               # React 源码
+  │   └── package.json       # 依赖配置
+  └── learning_platform.sql  # 数据库初始化脚本
+
+================================================================================
+二、技术栈详解
+================================================================================
+
+后端技术栈：
+  - Spring Boot 2.7.18    ：Java Web 框架，简化配置
+  - Spring Data JPA       ：ORM 框架，简化数据库操作
+  - Spring Data Redis     ：Redis 客户端，用于缓存
+  - Spring WebSocket      ：WebSocket 支持（直播功能）
+  - MySQL 8.0 + Connector ：关系型数据库
+  - JWT (java-jwt 4.4)    ：用户认证（JSON Web Token）
+  - Lombok                ：简化 Java 代码（自动生成 getter/setter）
+  - FastJSON 2.0          ：JSON 序列化/反序列化
+  - Bean Validation       ：参数校验
+
+小程序技术栈：
+  - WXML                  ：微信标记语言（类似 HTML）
+  - WXSS                  ：微信样式语言（类似 CSS）
+  - JavaScript            ：逻辑层语言
+  - wx.request            ：HTTP 网络请求
+  - wx.setStorageSync     ：本地缓存
+
+后台管理技术栈：
+  - React 18              ：UI 框架
+  - React Router 6        ：路由管理
+  - Ant Design 5          ：UI 组件库
+  - Axios                 ：HTTP 请求库
+  - Day.js                ：日期处理
+
+================================================================================
+三、后端代码结构（Spring Boot）
+================================================================================
+
+包结构：com.learn.platform
+  │
+  ├── LearningPlatformApplication.java   # 主启动类
+  │
+  ├── common/                            # 公共模块
+  │   └── Result.java                    # 统一响应封装（code + msg + data）
+  │
+  ├── config/                            # 配置类
+  │   ├── CorsConfig.java               # 跨域配置（允许小程序和后台请求）
+  │   └── DataInitializer.java           # 数据初始化（首次启动插入示例数据）
+  │
+  ├── controller/                        # 控制器层（接收HTTP请求）
+  │   ├── AdminController.java           # 后台管理接口（CRUD管理）
+  │   ├── CourseController.java          # 课程相关接口
+  │   ├── ForumController.java           # 论坛相关接口
+  │   ├── OrderController.java           # 订单相关接口
+  │   ├── ScheduleController.java        # 课表相关接口
+  │   └── UserController.java            # 用户认证/个人中心接口
+  │
+  ├── dto/                               # 数据传输对象（非必要时直接用Entity）
+  │
+  ├── entity/                            # 数据实体类（对应数据库表）
+  │   ├── User.java                      # 用户表
+  │   ├── Teacher.java                   # 教师表
+  │   ├── Course.java                    # 课程表
+  │   ├── Category.java                  # 课程分类表
+  │   ├── CourseEvaluation.java          # 课程评价表
+  │   ├── UserOrder.java                 # 订单表
+  │   ├── Schedule.java                  # 课表表
+  │   ├── ThemePost.java                 # 论坛主题帖
+  │   └── ReplyPost.java                # 论坛回复帖
+  │
+  ├── repository/                        # 数据访问层（JPA Repository）
+  │   ├── UserRepository.java
+  │   ├── CourseRepository.java
+  │   ├── CategoryRepository.java
+  │   ├── CourseEvaluationRepository.java
+  │   ├── UserOrderRepository.java
+  │   ├── ScheduleRepository.java
+  │   ├── TeacherRepository.java
+  │   ├── ThemePostRepository.java
+  │   └── ReplyPostRepository.java
+  │
+  ├── service/                           # 业务逻辑层
+  │
+  ├── task/                              # 定时任务
+  │
+  └── util/                              # 工具类
+      └── JwtUtil.java                   # JWT Token 生成/验证
+
+配置文件（application.yml）：
+  - server.port: 8080                    # 服务端口
+  - spring.datasource                    # MySQL 数据库连接配置
+  - spring.jpa.ddl-auto: update          # 自动建表/更新表结构
+  - spring.redis                         # Redis 连接配置
+  - wx.appid / wx.secret                 # 微信小程序 AppID（需替换）
+  - jwt.secret / jwt.expiration          # JWT 密钥和过期时间
+  - file.upload-path                     # 文件上传路径
+
+================================================================================
+四、数据库设计
+================================================================================
+
+核心数据表（共 9 张）：
+
+1. users（用户表）
+   - id, username, password, nickname, avatar, phone, role, status
+   - role: STUDENT / TEACHER / ADMIN
+
+2. teachers（教师表）
+   - id, user_id, name, title, intro, avatar, specialty
+
+3. categories（课程分类表）
+   - id, name, icon, sort_order
+
+4. courses（课程表）
+   - id, title, description, cover_image, teacher_id, category_id
+   - price, original_price, student_count, status, course_type
+   - course_type: RECORDED（录播）/ LIVE（直播）
+
+5. course_evaluations（课程评价表）
+   - id, course_id, user_id, score, content
+
+6. user_orders（订单表）
+   - id, user_id, course_id, order_no, amount, status
+   - status: PENDING / PAID / CANCELLED / REFUNDED
+
+7. schedules（课表表）
+   - id, user_id, course_id, day_of_week, start_time, end_time
+   - week_start, week_end, location, remind
+
+8. theme_posts（论坛主题帖）
+   - id, user_id, title, content, view_count, reply_count
+
+9. reply_posts（论坛回复帖）
+   - id, theme_id, user_id, content
+
+表关系：
+  - users 1:1 teachers（教师是用户的子集）
+  - courses N:1 teachers（一个教师可以有多门课）
+  - courses N:1 categories（课程属于某个分类）
+  - user_orders N:1 users, N:1 courses
+  - schedules N:1 users, N:1 courses
+  - course_evaluations N:1 users, N:1 courses
+  - theme_posts N:1 users
+  - reply_posts N:1 theme_posts, N:1 users
+
+================================================================================
+五、API 接口说明
+================================================================================
+
+基础路径：http://localhost:8080
+
+认证相关：
+  POST /api/user/login          用户登录（返回 JWT token）
+  POST /api/user/register       用户注册
+
+课程模块：
+  GET  /api/courses             课程列表（支持分页、分类、搜索）
+  GET  /api/courses/{id}        课程详情
+  GET  /api/categories          课程分类列表
+  POST /api/courses/{id}/evaluate  提交课程评价
+
+订单模块：
+  POST /api/orders              创建订单（报名课程）
+  GET  /api/orders/my           我的订单列表
+  PUT  /api/orders/{id}/pay     支付订单
+  PUT  /api/orders/{id}/cancel  取消订单
+
+课表模块：
+  GET  /api/schedule/my         我的课表
+  POST /api/schedule            添加课程到课表
+  DELETE /api/schedule/{id}     从课表移除
+
+论坛模块：
+  GET  /api/forum/posts         帖子列表
+  GET  /api/forum/posts/{id}    帖子详情（含回复）
+  POST /api/forum/posts         发帖
+  POST /api/forum/posts/{id}/reply  回复帖子
+
+个人中心：
+  GET  /api/user/profile        获取个人信息
+  PUT  /api/user/profile        更新个人信息
+  GET  /api/user/my-courses     我的课程
+
+后台管理（需 ADMIN 角色）：
+  GET  /api/admin/dashboard     数据概览
+  CRUD /api/admin/courses       课程管理
+  CRUD /api/admin/users         用户管理
+  CRUD /api/admin/categories    分类管理
+  CRUD /api/admin/forum         论坛管理
+
+================================================================================
+六、微信小程序代码结构
+================================================================================
+
+miniprogram/
+├── app.js                      # 全局逻辑：baseUrl 配置、token 管理
+├── app.json                    # 页面路由 + tabBar 配置
+├── app.wxss                    # 全局样式
+├── pages/
+│   ├── index/                  # 首页（推荐课程、轮播、分类入口）
+│   ├── course/
+│   │   ├── list/               # 课程列表页（搜索、筛选、分页）
+│   │   └── detail/             # 课程详情页（报名、评价、视频）
+│   ├── schedule/               # 课表页（周视图、今日课程）
+│   ├── forum/
+│   │   ├── index/              # 论坛首页（帖子列表）
+│   │   └── detail/             # 帖子详情页（回复）
+│   └── profile/                # 个人中心（我的课程/订单/帖子/设置）
+├── components/                 # 公共组件
+├── utils/                      # 工具模块（请求封装、日期处理等）
+└── images/                     # Tab 图标等图片资源
+
+关键文件说明：
+  app.js：
+    - globalData.baseUrl: 后端 API 地址（部署时需修改）
+    - globalData.token: 登录 token
+    - globalData.userInfo: 用户信息
+
+  utils/ 下通常包含：
+    - request.js: 封装 wx.request，自动带上 token
+    - 其他工具函数
+
+================================================================================
+七、后台管理系统代码结构（React）
+================================================================================
+
+admin/src/
+├── App.js                      # 根组件：路由配置
+├── index.js                    # 入口文件
+├── pages/
+│   ├── Login.js                # 登录页
+│   ├── Dashboard.js            # 数据概览（统计图表）
+│   ├── CourseManage.js         # 课程管理（CRUD 表格）
+│   ├── UserManage.js           # 用户管理
+│   ├── CategoryManage.js       # 分类管理
+│   ├── ForumManage.js          # 论坛管理
+│   └── ScheduleManage.js       # 课表管理
+├── components/                 # 公共组件
+└── utils/
+    └── api.js                  # Axios 封装（baseURL + 拦截器）
+
+主要使用：
+  - Ant Design 的 Table、Form、Modal 组件实现 CRUD 操作
+  - React Router 实现页面路由
+  - Axios 拦截器自动附加 JWT token
+
+================================================================================
+八、核心业务流程
+================================================================================
+
+1. 用户登录流程：
+   小程序端输入用户名密码
+   → POST /api/user/login
+   → 后端验证密码
+   → 生成 JWT token
+   → 返回 token + 用户信息
+   → 小程序存储到 Storage + globalData
+
+2. 课程报名流程：
+   用户浏览课程详情
+   → 点击「报名」
+   → POST /api/orders（创建订单）
+   → 后端创建订单记录，状态 PENDING
+   → 用户「支付」→ PUT /api/orders/{id}/pay
+   → 后端更新订单状态为 PAID，课程学生数+1
+
+3. 论坛发帖流程：
+   用户点击「发帖」
+   → 填写标题、内容
+   → POST /api/forum/posts
+   → 后端保存帖子
+   → 浏览量通过 Redis 缓存计数
+
+4. 课表管理流程：
+   用户已报名的课程可添加到课表
+   → POST /api/schedule
+   → 后端检测时间冲突
+   → 无冲突则保存课表条目
+   → 小程序课表页展示周视图
+
+================================================================================
+九、示例账号与测试数据
+================================================================================
+
+系统首次启动时，DataInitializer 会自动创建以下数据：
+
+管理员：
+  用户名：admin    密码：admin123
+
+教师（3位）：
+  用户名：teacher1  密码：123456
+  用户名：teacher2  密码：123456
+  用户名：teacher3  密码：123456
+
+学生（3位）：
+  用户名：student1  密码：123456
+  用户名：student2  密码：123456
+  用户名：student3  密码：123456
+
+示例课程、分类、帖子等数据也会自动创建。
+
+================================================================================

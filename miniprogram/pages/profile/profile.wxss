@@ -1,0 +1,154 @@
+.page-profile {
+  padding: 0 24rpx 40rpx;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  padding: 50rpx 30rpx;
+  background: linear-gradient(135deg, #2DB57B, #20956A);
+  margin: 0 -24rpx;
+  margin-bottom: 24rpx;
+}
+
+.profile-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255,255,255,0.5);
+  margin-right: 24rpx;
+}
+
+.profile-name {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #fff;
+  display: block;
+}
+
+.profile-role {
+  color: rgba(255,255,255,0.8) !important;
+  margin-top: 6rpx;
+  display: block;
+}
+
+.login-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 0;
+  background: linear-gradient(135deg, #2DB57B, #20956A);
+  margin: 0 -24rpx 24rpx;
+  color: #fff;
+}
+
+.login-avatar {
+  width: 160rpx;
+  height: 160rpx;
+  opacity: 0.9;
+}
+
+.login-text {
+  font-size: 28rpx;
+  margin-top: 16rpx;
+  opacity: 0.9;
+}
+
+.my-courses-scroll {
+  white-space: nowrap;
+  margin-top: 16rpx;
+}
+
+.my-course-item {
+  display: inline-block;
+  width: 240rpx;
+  margin-right: 16rpx;
+}
+
+.my-course-cover {
+  width: 240rpx;
+  height: 150rpx;
+  border-radius: 10rpx;
+}
+
+.my-course-name {
+  display: block;
+  font-size: 26rpx;
+  color: #333;
+  margin-top: 8rpx;
+  width: 240rpx;
+}
+
+.menu-card {
+  padding: 0;
+}
+
+.menu-item {
+  padding: 28rpx 24rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-icon {
+  font-size: 36rpx;
+  margin-right: 16rpx;
+}
+
+.menu-title {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.menu-arrow {
+  font-size: 32rpx;
+  color: #ccc;
+}
+
+.logout-card {
+  text-align: center;
+  padding: 24rpx;
+  margin-top: 30rpx;
+}
+
+.logout-text {
+  color: #E74C3C;
+  font-size: 28rpx;
+}
+
+.order-item {
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.order-item:last-child {
+  border-bottom: none;
+}
+
+.post-item {
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.post-item:last-child {
+  border-bottom: none;
+}
+
+.post-item-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 6rpx;
+}
+
+.menu-badge {
+  font-size: 22rpx;
+  color: #2DB57B;
+  background: #E8F8F0;
+  padding: 2rpx 12rpx;
+  border-radius: 16rpx;
+  margin-right: 8rpx;
+}

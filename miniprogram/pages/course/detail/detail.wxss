@@ -1,0 +1,126 @@
+.cover-img {
+  width: 100%;
+  height: 400rpx;
+}
+
+.detail-body {
+  padding: 20rpx 24rpx;
+  padding-bottom: 140rpx;
+}
+
+.course-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+  line-height: 1.4;
+}
+
+.teacher-info {
+  margin-top: 16rpx;
+}
+
+.teacher-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.teacher-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.teacher-intro {
+  margin-top: 12rpx;
+  line-height: 1.6;
+  font-size: 26rpx;
+}
+
+.desc-text {
+  font-size: 28rpx;
+  color: #555;
+  line-height: 1.8;
+}
+
+.eval-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.eval-item:last-child {
+  border-bottom: none;
+}
+
+.eval-header {
+  margin-bottom: 8rpx;
+}
+
+.eval-name {
+  font-size: 26rpx;
+  color: #333;
+  display: block;
+}
+
+.eval-star {
+  font-size: 22rpx;
+}
+
+.eval-content {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  padding: 16rpx 24rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+  align-items: center;
+}
+
+.share-btn {
+  background: #F5F7FA;
+  color: #666;
+  border-radius: 36rpx;
+  padding: 0 30rpx;
+  font-size: 26rpx;
+  line-height: 72rpx;
+  margin-right: 16rpx;
+  border: none;
+}
+
+.share-btn::after {
+  border: none;
+}
+
+.action-btn {
+  flex: 1;
+  background: linear-gradient(135deg, #E74C3C, #C0392B);
+  color: #fff;
+  text-align: center;
+  border-radius: 36rpx;
+  line-height: 72rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.action-btn.free {
+  background: linear-gradient(135deg, #2DB57B, #27A06D);
+}
+
+.action-btn.enrolled {
+  background: linear-gradient(135deg, #3B82F6, #2563EB);
+}
+
+.loading-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60vh;
+}
